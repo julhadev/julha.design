@@ -14,6 +14,6 @@
     "@astrojs/sitemap": "^3.6.0",
     "@fontsource-variable/montserrat": "^5.2.0",
     "@fontsource-variable/source-serif-4": "^5.2.0",
-    "astro": "^5.18.2"
+    "astro": "^7.4.14"
   }
 }
