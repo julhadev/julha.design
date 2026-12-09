@@ -1,0 +1,18 @@
+{
+  "type": "figma",
+  "title": {
+    "en": "1 pixel = 500k people",
+    "pt-br": "1 pixel = 500 mil pessoas"
+  },
+  "description": {
+    "en": "A Brazil map where each square stands for 500,000 inhabitants.",
+    "pt-br": "Um mapa do Brasil em que cada quadrado representa 500.000 habitantes."
+  },
+  "url": "",
+  "shape": "landscape",
+  "tags": [
+    "dataviz",
+    "maps"
+  ],
+  "order": 4
+}

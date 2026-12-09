@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, href, type Locale } from '../lib/i18n';
+import { slugOf } from '../lib/content';
+import Placeholder from './Placeholder.astro';
+interface Props { entry: CollectionEntry<'work'>; lang: Locale }
+const { entry, lang } = Astro.props;
+const d = t(lang);
+const e = entry.data;
+---
+<li class="card" data-kind={e.kind}>
+  <!-- Listing thumbnails are always landscape; `cover` is the shape of the hero on the case-study page. -->
+  <Placeholder shape="landscape" label={`${e.title}: ${d.work.coverLabel}`} />
+  <div class="card__meta">{e.year && <span>{e.year}</span>}<span>{d.work.kinds[e.kind]}</span></div>
+  <h3><a href={href(lang, `work/${slugOf(entry.id)}`)}>{e.title}</a></h3>
+  <p>{e.summary}</p>
+  <ul class="chips">{e.tags.map((tag) => <li class="chip">{tag}</li>)}</ul>
+</li>

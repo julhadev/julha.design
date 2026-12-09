@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { locales, t, type Locale } from '../../../lib/i18n';
+import { getWork } from '../../../lib/content';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const work = await getWork(lang);
+const kinds = [...new Set(work.map((w) => w.data.kind))];
+---
+<Base lang={lang} title={d.work.title} path="work">
+  <div class="wrap section">
+    <h1>{d.work.title}</h1>
+    <p class="lede" style="margin: 1.5rem 0 2.5rem">{d.work.lede}</p>
+    <div class="filter" id="work-filter" role="group" aria-label={d.ui.filterBy} hidden>
+      <button type="button" data-kind="all" aria-pressed="true">{d.ui.all}</button>
+      {kinds.map((k) => <button type="button" data-kind={k} aria-pressed="false">{d.work.kinds[k]}</button>)}
+    </div>
+    <ul class="grid" id="work-grid">{work.map((entry) => <ProjectCard entry={entry} lang={lang} />)}</ul>
+  </div>
+</Base>
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('work-filter');
+    var cards = document.querySelectorAll('#work-grid [data-kind]');
+    if (!bar) return;
+    bar.hidden = false; // filters need JS; without it everything stays visible
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = b.dataset.kind !== 'all' && c.dataset.kind !== b.dataset.kind; });
+    });
+  })();
+</script>

@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "title": {
+    "en": "Olympic mascots quiz",
+    "pt-br": "Quiz de mascotes olímpicos"
+  },
+  "description": {
+    "en": "Guess the year or host city of an Olympic Games from its mascot, against a 15-second timer. The game is in Portuguese.",
+    "pt-br": "Adivinhe o ano ou a cidade dos Jogos Olímpicos pelo mascote, contra um cronômetro de 15 segundos."
+  },
+  "url": "/play/olympic-mascots/",
+  "shape": "landscape",
+  "tags": [
+    "quiz"
+  ],
+  "order": 22
+}

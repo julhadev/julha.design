@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import { locales, t, href, fmtDate, type Locale } from '../../lib/i18n';
+import { getWork, getResources, getPosts, slugOf } from '../../lib/content';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const work = (await getWork(lang)).filter((w) => w.data.featured).slice(0, 3);
+const resources = (await getResources()).filter((r) => r.data.featured).slice(0, 3);
+const posts = (await getPosts(lang)).slice(0, 3);
+---
+<Base lang={lang}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>{d.home.title}</h1>
+        <p class="lede">{d.home.lede}</p>
+        <div class="btn-row">
+          <a class="btn" href={href(lang, 'work')}>{d.home.ctaWork}</a>
+          <a class="btn btn--ghost" href={href(lang, 'contact')}>{d.home.ctaContact}</a>
+        </div>
+      </div>
+      <Placeholder shape="circle" label={d.home.portraitLabel} class="hero__portrait" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>{d.home.workTitle}</h2><a href={href(lang, 'work')}>{d.ui.viewAll}</a></div>
+      <ul class="grid">{work.map((entry) => <ProjectCard entry={entry} lang={lang} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><div><h2>{d.home.resourcesTitle}</h2><p class="muted">{d.home.resourcesLede}</p></div><a href={href(lang, 'resources')}>{d.ui.viewAll}</a></div>
+      <ul class="grid">{resources.map((entry) => <ResourceCard entry={entry} lang={lang} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{d.home.howTitle}</h2>
+      <p class="lede" style="margin-top: 1rem">{d.home.howText}</p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section__head"><h2>{d.home.blogTitle}</h2><a href={href(lang, 'blog')}>{d.ui.viewAll}</a></div>
+        <ul class="post-list">
+          {posts.map((p) => (
+            <li>
+              <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date, lang)}</time>
+              <h3><a href={href(lang, `blog/${slugOf(p.id)}`)}>{p.data.title}</a></h3>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>

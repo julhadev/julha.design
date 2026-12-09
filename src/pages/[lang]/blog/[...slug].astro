@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Banner from '../../../components/Banner.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { locales, t, href, other, htmlLang, fmtDate, type Locale } from '../../../lib/i18n';
+import { getPosts, findTranslation, slugOf, readingMinutes } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of locales) {
+    for (const post of await getPosts(lang)) out.push({ params: { lang, slug: slugOf(post.id) }, props: { post } });
+  }
+  return out;
+}
+const lang = Astro.params.lang as Locale;
+const { post } = Astro.props;
+const d = t(lang);
+const p = post.data;
+const { Content } = await render(post);
+const self = href(lang, `blog/${slugOf(post.id)}`);
+const translation = await findTranslation(post, lang);
+// A real pair gets hreflang + a direct switch; otherwise the switch goes to the other blog index.
+const alternate = translation
+  ? { [lang]: self, [other(lang)]: href(other(lang), `blog/${slugOf(translation.id)}`) }
+  : { [lang]: self };
+// The banner speaks the *other* language: it is for readers who came for that language.
+const bannerCopy = t(other(lang)).banner.post[lang as keyof ReturnType<typeof t>['banner']['post']] as { pending: string; none: string };
+const minutes = readingMinutes(post.body ?? '');
+---
+<Base
+  lang={lang}
+  title={p.title}
+  description={p.description}
+  type="article"
+  alternate={alternate}
+  switchFallback={href(other(lang), 'blog')}
+  switchHint={translation ? undefined : d.banner.switchNoPair}
+>
+  <div class="wrap article-head">
+    <a class="crumb" href={href(lang, 'blog')}>← {d.ui.backToBlog}</a>
+    <h1 style="font-size: var(--step-3); max-width: 24ch">{p.title}</h1>
+    <p class="lede">{p.description}</p>
+    <p class="byline">
+      <time datetime={p.date.toISOString()}>{fmtDate(p.date, lang)}</time>
+      {p.updated && <> · {d.ui.updated} <time datetime={p.updated.toISOString()}>{fmtDate(p.updated, lang)}</time></>}
+      · {minutes} {d.blog.minutes}
+    </p>
+    {!translation && (
+      <Banner
+        lang={htmlLang[other(lang)]}
+        postLang={htmlLang[lang]}
+        text={p.translationStatus === 'pending' ? bannerCopy.pending : bannerCopy.none}
+      />
+    )}
+  </div>
+  <div class="wrap section" style="border-top: 0; padding-top: 1rem">
+    <Placeholder shape={p.cover} label={`${p.title}: ${d.blog.coverLabel}`} class="" />
+    <article class="prose" style="margin-top: 2.5rem" lang={htmlLang[lang]}>
+      <Content />
+    </article>
+  </div>
+</Base>

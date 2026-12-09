@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "siteName": "Julia de Belli",
+    "description": "Designer de sistemas e informação e pesquisadora em Recife, Brasil. Design de produto, visualização de dados, front-end e pesquisa em visual analytics."
+  },
+  "nav": {
+    "label": "Principal",
+    "research": "Pesquisa",
+    "work": "Trabalhos",
+    "resources": "Recursos",
+    "blog": "Blog",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "ui": {
+    "skip": "Pular para o conteúdo",
+    "home": "Início",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeToDark": "Mudar para o tema escuro",
+    "themeToLight": "Mudar para o tema claro",
+    "all": "Todos",
+    "filterBy": "Filtrar por tipo",
+    "viewAll": "Ver todos",
+    "read": "Ler",
+    "open": "Abrir",
+    "download": "Baixar",
+    "backToWork": "Todos os trabalhos",
+    "backToBlog": "Todos os posts",
+    "published": "Publicado em",
+    "updated": "Atualizado em",
+    "linkSoon": "Link em breve",
+    "externalNote": "abre em uma nova aba"
+  },
+  "banner": {
+    "workTitle": "Este estudo de caso está em inglês por enquanto.",
+    "workText": "Uma versão em português está planejada. Enquanto isso, o tradutor do navegador ajuda.",
+    "post": {
+      "en": {
+        "pending": "Este post está só em inglês por enquanto. A versão em português está a caminho, e o tradutor do navegador ajuda até lá.",
+        "none": "Este post só está disponível em inglês. O tradutor do navegador deve ajudar."
+      }
+    },
+    "switchNoPair": "Posts em inglês"
+  },
+  "home": {
+    "title": "Designer de sistemas e informação. Pesquisadora.",
+    "lede": "Projeto sistemas e a informação dentro deles, pesquiso visual analytics e chamo especialistas onde é preciso profundidade.",
+    "ctaWork": "Ver trabalhos selecionados",
+    "ctaContact": "Entrar em contato",
+    "portraitLabel": "Retrato da Julia (placeholder)",
+    "workTitle": "Trabalhos selecionados",
+    "resourcesTitle": "Recursos que publico",
+    "resourcesLede": "Mapas, plugins e arquivos para visualização de dados. De uso livre.",
+    "blogTitle": "Do blog",
+    "howTitle": "Como eu trabalho",
+    "howText": "Boa parte do trabalho de design é organizar: decidir como as coisas se chamam, onde ficam e como se conectam, para que as pessoas consigam encontrá-las e usá-las. Bibliotecários fazem isso há séculos. Trato um produto, um conjunto de dados ou um sistema da mesma forma: projeto o todo primeiro e chamo o especialista certo para cada parte profunda."
+  },
+  "about": {
+    "title": "Sobre",
+    "intro": [
+      "Nasci e cresci em Recife. Estudei Design na UFPE, projeto e construo produtos digitais desde 2018 e fui aprovada no mestrado em Ciência de Dados do CIn, UFPE.",
+      "Minha origem é na arte de jogos. Comecei a publicar ilustrações na internet em 2007, muito antes de chamar qualquer coisa disso de design."
+    ],
+    "howTitle": "Como eu trabalho",
+    "how": [
+      {
+        "title": "Onde sou mais forte",
+        "text": "Arquitetura da informação, UX e design de interface, desenvolvimento front-end e visualização de dados."
+      },
+      {
+        "title": "O que sei fazer sozinha",
+        "text": "Edição de vídeo e áudio, que aprendi com animação, além de noções de 3D e prototipagem física."
+      },
+      {
+        "title": "Onde chamo especialistas",
+        "text": "As partes técnicas profundas de um projeto. Eu identifico a necessidade, defino o escopo, trabalho com o especialista e devolvo o resultado ao todo."
+      }
+    ],
+    "previouslyTitle": "Antes",
+    "previously": "Gorila Invest, Tenda Digital e Mailikang Medical (China).",
+    "languagesTitle": "Idiomas",
+    "languages": "Português e inglês.",
+    "cvTitle": "Currículo",
+    "cvLink": "Baixar meu currículo (PDF)",
+    "portraitLabel": "Retrato da Julia (placeholder)"
+  },
+  "research": {
+    "title": "Pesquisa",
+    "lede": "Pesquiso visual analytics: como mapas e gráficos carregam informação sobre pessoas. Meu foco atual são dados eleitorais brasileiros e equidade de gênero.",
+    "nowTitle": "Agora",
+    "now": [
+      "Aprovada no mestrado em Ciência de Dados do CIn, UFPE.",
+      "Escrevendo um short paper sobre visual analytics para dados eleitorais."
+    ],
+    "publicationsTitle": "Publicações",
+    "talksTitle": "Palestras",
+    "awardsTitle": "Prêmios",
+    "pressTitle": "Na imprensa",
+    "langNote": "Os títulos aparecem no idioma original."
+  },
+  "work": {
+    "title": "Trabalhos",
+    "lede": "Projetos de design e código. Cada estudo de caso diz o que eu fiz, com quem trabalhei e o que saiu dele.",
+    "kinds": {
+      "design": "Design",
+      "code": "Código",
+      "data": "Dados"
+    },
+    "status": {
+      "finished": "Concluído",
+      "ongoing": "Em andamento",
+      "collection": "Coleção"
+    },
+    "meta": {
+      "role": "Função",
+      "team": "Equipe",
+      "tools": "Ferramentas",
+      "duration": "Duração",
+      "status": "Situação",
+      "links": "Links"
+    },
+    "agencyNote": "O lado de marketing deste projeto está em {agency}.",
+    "coverLabel": "Imagem de capa (placeholder)"
+  },
+  "resources": {
+    "title": "Recursos",
+    "lede": "Coisas que fiz para outras pessoas usarem: recursos do Figma, arquivos para baixar e pequenos jogos.",
+    "types": {
+      "figma": "Figma",
+      "download": "Download",
+      "tool": "Ferramenta",
+      "game": "Jogo"
+    },
+    "license": "Licença",
+    "typeFilter": "Mostrar"
+  },
+  "blog": {
+    "title": "Blog",
+    "lede": "Notas sobre design, código e pesquisa. Escrevo primeiro em português ou inglês e traduzo depois, então cada idioma tem sua própria lista de posts.",
+    "empty": "Ainda não há posts em português.",
+    "emptyAction": "Ler os posts em inglês",
+    "otherLang": "Posts em inglês",
+    "rss": "Feed RSS",
+    "coverLabel": "Imagem de capa do post (placeholder)",
+    "minutes": "min de leitura"
+  },
+  "contact": {
+    "title": "Contato",
+    "lede": "Ideias, dúvidas, colaboração em pesquisa ou em um projeto: escreva para mim. Respondo em português ou inglês.",
+    "emailLabel": "E-mail",
+    "formTitle": "Ou use o formulário",
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "sending": "Enviando…",
+    "success": "Mensagem enviada. Obrigada, respondo em breve.",
+    "error": "A mensagem não foi enviada. Por favor, escreva direto para o meu e-mail.",
+    "elsewhere": "Em outros lugares"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados.",
+    "cat": "Este site foi, na verdade, feito pelo meu gato 🐈",
+    "agency": "Trabalhos de marketing e redes sociais",
+    "builtWith": "Código no GitHub"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "A página que você procurou não existe ou foi movida.",
+    "action": "Ir para o início"
+  }
+}

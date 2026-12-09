@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Banner from '../../../components/Banner.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { locales, t, href, other, htmlLang, type Locale } from '../../../lib/i18n';
+import { getWork, slugOf } from '../../../lib/content';
+import { site } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of locales) {
+    for (const entry of await getWork(lang)) out.push({ params: { lang, slug: slugOf(entry.id) }, props: { entry } });
+  }
+  return out;
+}
+const lang = Astro.params.lang as Locale;
+const slug = Astro.params.slug as string;
+const d = t(lang);
+let { entry } = Astro.props;
+const e = entry.data;
+// If this language's file says the body is not translated yet, show the other language's body.
+let bodyEntry = entry;
+const needsFallback = e.translated === false;
+if (needsFallback) {
+  const fallback = (await getWork(other(lang))).find((w) => slugOf(w.id) === slug);
+  if (fallback) bodyEntry = fallback;
+}
+const { Content } = await render(bodyEntry);
+const agencyParts = d.work.agencyNote.split('{agency}');
+const meta = [
+  [d.work.meta.role, e.role],
+  [d.work.meta.team, e.team.join(', ')],
+  [d.work.meta.tools, e.tools.join(', ')],
+  [d.work.meta.duration, e.duration],
+  [d.work.meta.status, d.work.status[e.status]],
+].filter(([, v]) => v);
+---
+<Base lang={lang} title={e.title} description={e.summary} path={`work/${slug}`}>
+  <div class="wrap article-head">
+    <a class="crumb" href={href(lang, 'work')}>← {d.ui.backToWork}</a>
+    <h1 style="font-size: var(--step-3)">{e.title}</h1>
+    <p class="lede">{e.summary}</p>
+  </div>
+  <div class="wrap section" style="padding-top: 2rem">
+    <div class={`cover--${e.cover}`}><Placeholder shape={e.cover} label={`${e.title}: ${d.work.coverLabel}`} /></div>
+    {needsFallback && <Banner lang={htmlLang[lang]} title={d.banner.workTitle} text={d.banner.workText} />}
+    <div class="case" style="margin-top: 2.5rem">
+      <aside class="case__meta">
+        <dl class="dl">
+          {meta.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+          {e.links.length > 0 && (<><dt>{d.work.meta.links}</dt>{e.links.map((l) => <dd><a href={l.url} target={/^https?:/.test(l.url) ? '_blank' : undefined} rel="noopener">{l.label}</a></dd>)}</>)}
+        </dl>
+      </aside>
+      <div class="prose" lang={needsFallback ? htmlLang[other(lang)] : undefined}>
+        <Content />
+        {e.agencyNote && site.agency.url && (
+          <p lang={lang}>{agencyParts[0]}<a href={site.agency.url} target="_blank" rel="noopener">{site.agency.name || site.agency.url}</a>{agencyParts[1]}</p>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>

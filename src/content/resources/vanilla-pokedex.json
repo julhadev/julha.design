@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "title": {
+    "en": "Vanilla Pokédex",
+    "pt-br": "Vanilla Pokédex"
+  },
+  "description": {
+    "en": "A Generation 1 Pokédex with Generation 2 sprites, in plain JavaScript.",
+    "pt-br": "Uma Pokédex da Geração 1 com sprites da Geração 2, em JavaScript puro."
+  },
+  "url": "/play/vanilla-dex/",
+  "shape": "landscape",
+  "tags": [
+    "javascript"
+  ],
+  "order": 20
+}

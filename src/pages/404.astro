@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href } from '../lib/i18n';
+const en = t('en').notFound, pt = t('pt-br').notFound;
+---
+<Base lang="en" title="404" noindex alternate={{ en: '/404.html' }}>
+  <div class="wrap section">
+    <h1>404</h1>
+    <p class="lede">{en.title}. {en.text}</p>
+    <p class="lede" lang="pt-BR">{pt.title}. {pt.text}</p>
+    <div class="btn-row">
+      <a class="btn" href={href('en')}>{en.action}</a>
+      <a class="btn btn--ghost" lang="pt-BR" href={href('pt-br')}>{pt.action}</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,7 @@
+---
+// Gray placeholder that shows only the shape of the future image.
+// Swap for <Image> / <img> when the real asset exists; `label` becomes the alt text.
+interface Props { shape?: 'landscape' | 'poster' | 'square' | 'circle'; label?: string; class?: string }
+const { shape = 'landscape', label, class: cls = '' } = Astro.props;
+---
+<div class={`ph ph--${shape} ${cls}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}></div>

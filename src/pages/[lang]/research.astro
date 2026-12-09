@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { locales, t, type Locale } from '../../lib/i18n';
+import { publications, talks, awards, press } from '../../data/research';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const groups = [
+  [d.research.publicationsTitle, publications],
+  [d.research.talksTitle, talks],
+  [d.research.awardsTitle, awards],
+  [d.research.pressTitle, press],
+] as const;
+---
+<Base lang={lang} title={d.research.title} path="research">
+  <div class="wrap section">
+    <h1>{d.research.title}</h1>
+    <p class="lede" style="margin-top: 1.5rem">{d.research.lede}</p>
+
+    <h2 style="margin-top: 3rem">{d.research.nowTitle}</h2>
+    <ul class="entries" style="margin-top: 1rem">{d.research.now.map((n) => <li>{n}</li>)}</ul>
+
+    {groups.map(([title, items]) => (
+      <>
+        <h2 style="margin-top: 3rem">{title}</h2>
+        <ul class="entries" style="margin-top: 1rem">
+          {items.map((i) => (
+            <li lang={i.lang}>
+              <span>{i.url ? <a href={i.url} target="_blank" rel="noopener">{i.title}</a> : i.title}</span>
+              <span class="where">{[i.where, 'year' in i ? (i as { year?: string }).year : ''].filter(Boolean).join(', ')}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+    <p class="small muted" style="margin-top: 1.5rem">{d.research.langNote}</p>
+  </div>
+</Base>

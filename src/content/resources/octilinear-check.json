@@ -1,0 +1,18 @@
+{
+  "type": "tool",
+  "title": {
+    "en": "Octilinear Check",
+    "pt-br": "Octilinear Check"
+  },
+  "description": {
+    "en": "Validates vectors for octilinear geometry (angles in multiples of 45°).",
+    "pt-br": "Valida vetores para geometria octilinear (ângulos em múltiplos de 45°)."
+  },
+  "url": "",
+  "shape": "square",
+  "tags": [
+    "figma",
+    "validation"
+  ],
+  "order": 6
+}

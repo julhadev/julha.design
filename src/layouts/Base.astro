@@ -1,0 +1,75 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t, href, htmlLang, locales, other, type Locale } from '../lib/i18n';
+import { site } from '../lib/site';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  /** Path (without locale) of this page. Both languages exist at the same path unless `alternate` says otherwise. */
+  path?: string;
+  /** Real translations of this page, e.g. a blog post. Omit a locale if it has none. */
+  alternate?: Partial<Record<Locale, string>>;
+  /** Where the language switch goes when there is no translation (e.g. the other language's blog index). */
+  switchFallback?: string;
+  switchHint?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { lang, title, description, path = '', alternate, switchFallback, switchHint, type = 'website', noindex = false } = Astro.props;
+const d = t(lang);
+const fullTitle = title ? `${title} · ${d.meta.siteName}` : `${d.meta.siteName} · ${d.home.title}`;
+const desc = description ?? d.meta.description;
+const pair: Partial<Record<Locale, string>> = alternate ?? Object.fromEntries(locales.map((l) => [l, href(l, path)]));
+const hasPair = locales.every((l) => pair[l]);
+const switchTo: Partial<Record<Locale, string>> = Object.fromEntries(
+  locales.map((l) => [l, pair[l] ?? (l === other(lang) ? switchFallback : undefined) ?? href(l)]),
+);
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const abs = (u: string) => new URL(u, site.url).href;
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {hasPair && locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={abs(pair[l]!)} />)}
+    {hasPair && <link rel="alternate" hreflang="x-default" href={abs(pair.en!)} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={htmlLang[lang].replace('-', '_')} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#fbfff1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${d.meta.siteName} (${htmlLang[lang]})`} href={`/${lang}/rss.xml`} />
+    <!-- Set the theme before first paint to avoid a flash. -->
+    <script is:inline>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          var m = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = s || (m ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{d.ui.skip}</a>
+    <Header lang={lang} alternate={switchTo} switchHint={switchHint} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

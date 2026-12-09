@@ -1,0 +1,19 @@
+{
+  "type": "figma",
+  "title": {
+    "en": "Pixel Brazil: open source Brazil for data viz",
+    "pt-br": "Pixel Brazil: Brasil open source para dataviz"
+  },
+  "description": {
+    "en": "A tile map of the 27 Brazilian states, built for data visualization.",
+    "pt-br": "Um mapa de quadrados dos 27 estados brasileiros, feito para visualização de dados."
+  },
+  "url": "https://www.figma.com/file/ancNkrCa5NgragNA4d1VFj/%F0%9F%87%A7%F0%9F%87%B7-Pixel-Brazil-for-data-vis?type=design&node-id=305%3A18&mode=design&t=f0s6RjwEaAYUqt1S-1",
+  "shape": "landscape",
+  "tags": [
+    "dataviz",
+    "maps"
+  ],
+  "featured": true,
+  "order": 1
+}

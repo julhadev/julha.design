@@ -1,0 +1,19 @@
+---
+// Small notice for content that has no translation yet.
+interface Props { title?: string; text: string; lang?: string; postLang?: string }
+const { title, text, lang, postLang } = Astro.props;
+---
+<aside class="banner" role="note" lang={lang} data-post-lang={postLang}>
+  {title && <strong>{title}</strong>}
+  <span>{text}</span>
+</aside>
+{postLang && (
+  <script is:inline define:vars={{ postLang }}>
+    // Hide the banner for readers whose browser language already matches the post.
+    (function () {
+      var el = document.querySelector('.banner[data-post-lang]');
+      var nav = (navigator.language || '').toLowerCase();
+      if (el && nav.indexOf(postLang.toLowerCase().slice(0, 2)) === 0) el.hidden = true;
+    })();
+  </script>
+)}

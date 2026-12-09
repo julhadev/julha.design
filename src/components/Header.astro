@@ -1,0 +1,42 @@
+---
+import { t, href, shortLabel, langLabel, locales, htmlLang, type Locale } from '../lib/i18n';
+import ThemeToggle from './ThemeToggle.astro';
+interface Props { lang: Locale; alternate: Partial<Record<Locale, string>>; switchHint?: string }
+const { lang, alternate, switchHint } = Astro.props;
+const d = t(lang);
+const path = Astro.url.pathname;
+const items = [
+  ['research', 'research'], ['work', 'work'], ['resources', 'resources'], ['blog', 'blog'], ['about', 'about'], ['contact', 'contact'],
+] as const;
+const current = (slug: string) => path.startsWith(href(lang, slug));
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={href(lang)} aria-label={`${d.meta.siteName}, ${d.ui.home}`}>
+      <img src="/monogram.svg" alt="" width="32" height="32" />
+      <span>Julia de Belli</span>
+    </a>
+    <nav aria-label={d.nav.label}>
+      <ul class="nav">
+        {items.map(([slug, key]) => (
+          <li><a href={href(lang, slug)} aria-current={current(slug) ? 'page' : undefined}>{d.nav[key]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="controls">
+      <div class="lang" role="group" aria-label={d.ui.language}>
+        {locales.map((l) => (
+          <a
+            href={alternate[l] ?? href(l)}
+            hreflang={htmlLang[l]}
+            lang={htmlLang[l]}
+            aria-current={l === lang ? 'true' : undefined}
+            title={l !== lang && switchHint ? switchHint : langLabel[l]}
+            aria-label={l !== lang && switchHint ? `${langLabel[l]}. ${switchHint}` : langLabel[l]}
+          >{shortLabel[l]}</a>
+        ))}
+      </div>
+      <ThemeToggle lang={lang} />
+    </div>
+  </div>
+</header>

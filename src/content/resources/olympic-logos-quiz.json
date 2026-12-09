@@ -1,0 +1,17 @@
+{
+  "type": "game",
+  "title": {
+    "en": "Olympic logos quiz",
+    "pt-br": "Quiz de logos olímpicos"
+  },
+  "description": {
+    "en": "Guess the year or host city of an Olympic Games from its logo, against a 15-second timer. The game is in Portuguese.",
+    "pt-br": "Adivinhe o ano ou a cidade dos Jogos Olímpicos pelo logo, contra um cronômetro de 15 segundos."
+  },
+  "url": "/play/olympic-logos/",
+  "shape": "landscape",
+  "tags": [
+    "quiz"
+  ],
+  "order": 21
+}

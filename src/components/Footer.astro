@@ -1,0 +1,21 @@
+---
+import { t, href, type Locale } from '../lib/i18n';
+import { site } from '../lib/site';
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <ul class="footer-links">
+        {site.social.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}<span class="sr-only"> ({d.ui.externalNote})</span></a></li>)}
+        {site.agency.url && <li><a href={site.agency.url} target="_blank" rel="noopener">{d.footer.agency}<span class="sr-only"> ({d.ui.externalNote})</span></a></li>}
+      </ul>
+    </div>
+    <div class="muted">
+      <p>© {new Date().getFullYear()} {site.name}. {d.footer.rights}</p>
+      <p>{d.footer.cat}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { locales, t, href, other, fmtDate, type Locale } from '../../../lib/i18n';
+import { getPosts, slugOf } from '../../../lib/content';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const posts = await getPosts(lang);
+const otherCount = (await getPosts(other(lang))).length;
+---
+<Base lang={lang} title={d.blog.title} path="blog">
+  <div class="wrap section">
+    <h1>{d.blog.title}</h1>
+    <p class="lede" style="margin: 1.5rem 0 2.5rem">{d.blog.lede}</p>
+    {posts.length === 0
+      ? (
+        <div class="banner">
+          <strong>{d.blog.empty}</strong>
+          {otherCount > 0 && <a href={href(other(lang), 'blog')} hreflang={other(lang)}>{d.blog.emptyAction}</a>}
+        </div>
+      )
+      : (
+        <ul class="post-list">
+          {posts.map((p) => (
+            <li>
+              <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date, lang)}</time>
+              <h2 style="font-size: var(--step-1)"><a href={href(lang, `blog/${slugOf(p.id)}`)}>{p.data.title}</a></h2>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    <p class="small" style="margin-top: 2rem">
+      <a href={`/${lang}/rss.xml`}>{d.blog.rss}</a>
+      {posts.length > 0 && otherCount > 0 && <> · <a href={href(other(lang), 'blog')} hreflang={other(lang)}>{d.blog.otherLang}</a></>}
+    </p>
+  </div>
+</Base>

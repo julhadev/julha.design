@@ -1,0 +1,19 @@
+{
+  "type": "figma",
+  "title": {
+    "en": "Brazil States Map for Data Visualization",
+    "pt-br": "Mapa dos estados do Brasil para visualização de dados"
+  },
+  "description": {
+    "en": "All 27 states as vectors, plus the state flags.",
+    "pt-br": "Os 27 estados em vetor, com as bandeiras estaduais."
+  },
+  "url": "",
+  "shape": "landscape",
+  "tags": [
+    "dataviz",
+    "maps"
+  ],
+  "featured": true,
+  "order": 2
+}

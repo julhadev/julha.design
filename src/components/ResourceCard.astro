@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, pick, type Locale } from '../lib/i18n';
+import Placeholder from './Placeholder.astro';
+interface Props { entry: CollectionEntry<'resources'>; lang: Locale }
+const { entry, lang } = Astro.props;
+const d = t(lang);
+const e = entry.data;
+const title = pick(e.title, lang);
+const external = /^https?:/.test(e.url);
+---
+<li class={`card ${e.url ? '' : 'card--static'}`} data-type={e.type}>
+  <Placeholder shape={e.shape} label={`${title}: ${d.work.coverLabel}`} />
+  <div class="card__meta"><span>{d.resources.types[e.type]}</span>{e.license && <span>{d.resources.license}: {e.license}</span>}</div>
+  <h3>
+    {e.url
+      ? <a href={e.url} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{title}{external && <span class="sr-only"> ({d.ui.externalNote})</span>}</a>
+      : <span>{title}</span>}
+  </h3>
+  <p>{pick(e.description, lang)}</p>
+  {!e.url && <p class="small">{d.ui.linkSoon}</p>}
+</li>

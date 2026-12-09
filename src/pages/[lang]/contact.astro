@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { locales, t, type Locale } from '../../lib/i18n';
+import { site } from '../../lib/site';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+---
+<Base lang={lang} title={d.contact.title} path="contact">
+  <div class="wrap section">
+    <h1>{d.contact.title}</h1>
+    <p class="lede" style="margin: 1.5rem 0 1rem">{d.contact.lede}</p>
+    <p class="lede"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+    <h2 style="margin: 3rem 0 1.25rem">{d.contact.formTitle}</h2>
+    <!-- Netlify Forms: detected at build time. Submissions appear in the Netlify dashboard. -->
+    <form class="form" name="contact" method="POST" action={Astro.url.pathname} data-netlify="true" netlify-honeypot="bot-field" id="contact-form"
+      data-sending={d.contact.sending} data-success={d.contact.success} data-error={d.contact.error}>
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="language" value={lang} />
+      <p class="honeypot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <label>{d.contact.name}<input name="name" required autocomplete="name" /></label>
+      <label>{d.contact.email}<input name="email" type="email" required autocomplete="email" /></label>
+      <label>{d.contact.message}<textarea name="message" required></textarea></label>
+      <div><button class="btn" type="submit">{d.contact.send}</button></div>
+      <p role="status" id="form-status"></p>
+    </form>
+
+    <h2 style="margin: 3rem 0 1rem">{d.contact.elsewhere}</h2>
+    <ul class="footer-links">
+      {site.social.map((s) => <li><a href={s.url} target="_blank" rel="me noopener">{s.label}</a></li>)}
+    </ul>
+  </div>
+</Base>
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = form.dataset.sending;
+      fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        status.textContent = form.dataset.success;
+      }).catch(function () { status.textContent = form.dataset.error; });
+    });
+  })();
+</script>

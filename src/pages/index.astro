@@ -1,0 +1,19 @@
+---
+// Fallback for hosts without language redirects (Netlify handles "/" in netlify.toml).
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Julia de Belli</title>
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <link rel="canonical" href="https://juliadebelli.com/en/" />
+    <script is:inline>
+      if ((navigator.language || '').toLowerCase().indexOf('pt') === 0) location.replace('/pt-br/');
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem">
+    <p><a href="/en/">English</a> · <a href="/pt-br/">Português</a></p>
+  </body>
+</html>

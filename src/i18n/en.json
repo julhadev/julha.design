@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "siteName": "Julia de Belli",
+    "description": "Systems and information designer and researcher in Recife, Brazil. Product design, data visualization, front-end, and visual analytics research."
+  },
+  "nav": {
+    "label": "Main",
+    "research": "Research",
+    "work": "Work",
+    "resources": "Resources",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "language": "Language",
+    "theme": "Theme",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme",
+    "all": "All",
+    "filterBy": "Filter by type",
+    "viewAll": "View all",
+    "read": "Read",
+    "open": "Open",
+    "download": "Download",
+    "backToWork": "All work",
+    "backToBlog": "All posts",
+    "published": "Published",
+    "updated": "Updated",
+    "linkSoon": "Link coming soon",
+    "externalNote": "opens in a new tab"
+  },
+  "banner": {
+    "workTitle": "This case study is in Portuguese for now.",
+    "workText": "An English version is planned. Your browser's translate feature works in the meantime.",
+    "post": {
+      "pt-br": {
+        "pending": "This post is only in Portuguese for now. An English version is on the way, and your browser's translate feature works in the meantime.",
+        "none": "This post is only available in Portuguese. Your browser's translate feature should work."
+      }
+    },
+    "switchNoPair": "Posts in Portuguese"
+  },
+  "home": {
+    "title": "Systems & information designer. Researcher.",
+    "lede": "I design systems and the information inside them, research visual analytics, and bring in specialists where depth is needed.",
+    "ctaWork": "See selected work",
+    "ctaContact": "Get in touch",
+    "portraitLabel": "Portrait of Julia (placeholder)",
+    "workTitle": "Selected work",
+    "resourcesTitle": "Resources I publish",
+    "resourcesLede": "Maps, plugins and files for data visualization. Free to use.",
+    "blogTitle": "From the blog",
+    "howTitle": "How I work",
+    "howText": "A lot of design work is organizing: deciding what things are called, where they live and how they connect, so people can find and use them. Librarians have done this for centuries. I treat a product, a dataset or a system the same way: design the whole first, then call in the right specialist for each deep part."
+  },
+  "about": {
+    "title": "About",
+    "intro": [
+      "I was born and raised in Recife, Brazil. I studied Design at UFPE, have designed and built digital products since 2018, and was accepted into the Master's in Data Science at CIn, UFPE.",
+      "My background is in game art. I started publishing illustrations online in 2007, long before I called any of this design."
+    ],
+    "howTitle": "How I work",
+    "how": [
+      {
+        "title": "Where I'm strongest",
+        "text": "Information architecture, UX and interface design, front-end development and data visualization."
+      },
+      {
+        "title": "What I can make myself",
+        "text": "Motion and sound editing, which I learned through animation, plus basic 3D and physical prototyping."
+      },
+      {
+        "title": "Where I bring in specialists",
+        "text": "The deep technical parts of a project. I spot the need, scope it, work with the specialist and fold the result back into the whole."
+      }
+    ],
+    "previouslyTitle": "Previously",
+    "previously": "Gorila Invest, Tenda Digital and Mailikang Medical (China).",
+    "languagesTitle": "Languages",
+    "languages": "Portuguese and English.",
+    "cvTitle": "CV",
+    "cvLink": "Download my CV (PDF)",
+    "portraitLabel": "Portrait of Julia (placeholder)"
+  },
+  "research": {
+    "title": "Research",
+    "lede": "I research visual analytics: how maps and charts carry information about people. My current focus is Brazilian electoral data and gender equity.",
+    "nowTitle": "Now",
+    "now": [
+      "Accepted into the Master's in Data Science at CIn, UFPE.",
+      "Writing a short paper on visual analytics for electoral data."
+    ],
+    "publicationsTitle": "Publications",
+    "talksTitle": "Talks",
+    "awardsTitle": "Awards",
+    "pressTitle": "In the press",
+    "langNote": "Titles are shown in their original language."
+  },
+  "work": {
+    "title": "Work",
+    "lede": "Design and code projects. Each case study says what I did, who I worked with, and what came out of it.",
+    "kinds": {
+      "design": "Design",
+      "code": "Code",
+      "data": "Data"
+    },
+    "status": {
+      "finished": "Finished",
+      "ongoing": "Ongoing",
+      "collection": "Collection"
+    },
+    "meta": {
+      "role": "Role",
+      "team": "Team",
+      "tools": "Tools",
+      "duration": "Duration",
+      "status": "Status",
+      "links": "Links"
+    },
+    "agencyNote": "The marketing side of this project is at {agency}.",
+    "coverLabel": "Cover image (placeholder)"
+  },
+  "resources": {
+    "title": "Resources",
+    "lede": "Things I made for other people to use: Figma resources, files to download and small games.",
+    "types": {
+      "figma": "Figma",
+      "download": "Download",
+      "tool": "Tool",
+      "game": "Game"
+    },
+    "license": "License",
+    "typeFilter": "Show"
+  },
+  "blog": {
+    "title": "Blog",
+    "lede": "Notes on design, code and research. I write in English or Portuguese first and translate later, so each language has its own list of posts.",
+    "empty": "No posts in English yet.",
+    "emptyAction": "Read the posts in Portuguese",
+    "otherLang": "Posts in Portuguese",
+    "rss": "RSS feed",
+    "coverLabel": "Post cover image (placeholder)",
+    "minutes": "min read"
+  },
+  "contact": {
+    "title": "Contact",
+    "lede": "Ideas, questions, collaboration on research or a project: write to me. I reply in Portuguese or English.",
+    "emailLabel": "Email",
+    "formTitle": "Or use the form",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent. Thank you, I'll reply soon.",
+    "error": "The message did not go through. Please email me directly.",
+    "elsewhere": "Elsewhere"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "cat": "This website was actually made by my cat 🐈",
+    "agency": "Marketing and social media work",
+    "builtWith": "Source on GitHub"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you asked for does not exist or has moved.",
+    "action": "Go to the home page"
+  }
+}

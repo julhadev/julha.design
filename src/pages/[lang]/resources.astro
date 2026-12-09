@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import { locales, t, type Locale } from '../../lib/i18n';
+import { getResources } from '../../lib/content';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const d = t(lang);
+const items = await getResources();
+const types = [...new Set(items.map((i) => i.data.type))];
+---
+<Base lang={lang} title={d.resources.title} path="resources">
+  <div class="wrap section">
+    <h1>{d.resources.title}</h1>
+    <p class="lede" style="margin: 1.5rem 0 2.5rem">{d.resources.lede}</p>
+    <div class="filter" id="res-filter" role="group" aria-label={d.ui.filterBy} hidden>
+      <button type="button" data-type="all" aria-pressed="true">{d.ui.all}</button>
+      {types.map((k) => <button type="button" data-type={k} aria-pressed="false">{d.resources.types[k]}</button>)}
+    </div>
+    <ul class="grid" id="res-grid">{items.map((entry) => <ResourceCard entry={entry} lang={lang} />)}</ul>
+  </div>
+</Base>
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('res-filter');
+    var cards = document.querySelectorAll('#res-grid [data-type]');
+    if (!bar) return;
+    bar.hidden = false;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = b.dataset.type !== 'all' && c.dataset.type !== b.dataset.type; });
+    });
+  })();
+</script>

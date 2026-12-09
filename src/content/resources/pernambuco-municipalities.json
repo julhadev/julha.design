@@ -1,0 +1,19 @@
+{
+  "type": "figma",
+  "title": {
+    "en": "Pernambuco municipalities map",
+    "pt-br": "Mapa dos municípios de Pernambuco"
+  },
+  "description": {
+    "en": "The municipalities of Pernambuco as individual, named SVGs.",
+    "pt-br": "Os municípios de Pernambuco em SVGs individuais e nomeados."
+  },
+  "url": "",
+  "shape": "landscape",
+  "tags": [
+    "maps",
+    "svg"
+  ],
+  "featured": true,
+  "order": 3
+}

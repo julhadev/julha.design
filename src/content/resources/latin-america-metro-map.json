@@ -1,0 +1,17 @@
+{
+  "type": "figma",
+  "title": {
+    "en": "Latin America metro-style map",
+    "pt-br": "Mapa da América Latina em estilo metrô"
+  },
+  "description": {
+    "en": "A map of Latin America drawn in the style of a metro diagram.",
+    "pt-br": "Um mapa da América Latina desenhado no estilo de diagrama de metrô."
+  },
+  "url": "",
+  "shape": "landscape",
+  "tags": [
+    "maps"
+  ],
+  "order": 5
+}
